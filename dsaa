@@ -1,0 +1,1224 @@
+1. Implement factorial using recursion.
+#include <stdio.h>
+#include <conio.h>
+
+int factorial(int n) {
+    if (n == 0 || n == 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+
+void main() {
+    int num;
+    clrscr();
+    printf("Enter a number: ");
+    scanf("%d", &num);
+    printf("Factorial: %d\n", factorial(num));
+    getch();
+}
+
+
+2. Generate Fibonacci series.
+#include <stdio.h>
+#include <conio.h>
+
+void main() {
+    int n, a = 0, b = 1, c, i;
+    clrscr();
+    printf("Enter number of terms: ");
+    scanf("%d", &n);
+    for (i = 1; i <= n; i++) {
+        printf("%d ", a);
+        c = a + b;
+        a = b;
+        b = c;
+    }
+    getch();
+}
+
+
+3. Implement Euclid's GCD Algorithm.
+#include <stdio.h>
+#include <conio.h>
+
+int gcd(int a, int b) {
+    if (b == 0) {
+        return a;
+    }
+    return gcd(b, a % b);
+}
+
+void main() {
+    int a, b;
+    clrscr();
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+    printf("GCD: %d\n", gcd(a, b));
+    getch();
+}
+
+
+4. Perform insertion, deletion and searching in arrays.
+#include <stdio.h>
+#include <conio.h>
+
+void main() {
+    int a[50], n, i, pos, val, key, found = 0;
+    clrscr();
+    printf("Enter size: ");
+    scanf("%d", &n);
+    printf("Enter elements: ");
+    for (i = 0; i < n; i++) scanf("%d", &a[i]);
+
+    printf("Enter position and value to insert: ");
+    scanf("%d %d", &pos, &val);
+    for (i = n; i >= pos; i--) a[i] = a[i - 1];
+    a[pos - 1] = val;
+    n++;
+
+    printf("Array after insert: ");
+    for (i = 0; i < n; i++) printf("%d ", a[i]);
+
+    printf("\nEnter position to delete: ");
+    scanf("%d", &pos);
+    for (i = pos - 1; i < n - 1; i++) a[i] = a[i + 1];
+    n--;
+
+    printf("Array after delete: ");
+    for (i = 0; i < n; i++) printf("%d ", a[i]);
+
+    printf("\nEnter element to search: ");
+    scanf("%d", &key);
+    for (i = 0; i < n; i++) {
+        if (a[i] == key) {
+            printf("Found at position %d\n", i + 1);
+            found = 1;
+            break;
+        }
+    }
+    if (!found) printf("Not found\n");
+    getch();
+}
+
+
+5. Matrix addition, multiplication and transpose.
+#include <stdio.h>
+#include <conio.h>
+
+void main() {
+    int a[10][10], b[10][10], c[10][10], r, col, i, j, k;
+    clrscr();
+    printf("Enter rows and cols: ");
+    scanf("%d %d", &r, &col);
+    printf("Enter Matrix A:\n");
+    for (i = 0; i < r; i++)
+        for (j = 0; j < col; j++) scanf("%d", &a[i][j]);
+
+    printf("Enter Matrix B:\n");
+    for (i = 0; i < r; i++)
+        for (j = 0; j < col; j++) scanf("%d", &b[i][j]);
+
+    printf("Addition:\n");
+    for (i = 0; i < r; i++) {
+        for (j = 0; j < col; j++) printf("%d ", a[i][j] + b[i][j]);
+        printf("\n");
+    }
+
+    printf("Multiplication:\n");
+    for (i = 0; i < r; i++) {
+        for (j = 0; j < col; j++) {
+            c[i][j] = 0;
+            for (k = 0; k < col; k++) c[i][j] += a[i][k] * b[k][j];
+            printf("%d ", c[i][j]);
+        }
+        printf("\n");
+    }
+
+    printf("Transpose of A:\n");
+    for (i = 0; i < col; i++) {
+        for (j = 0; j < r; j++) printf("%d ", a[j][i]);
+        printf("\n");
+    }
+    getch();
+}
+
+
+6. Implement Sparse Matrix.
+#include <stdio.h>
+#include <conio.h>
+
+void main() {
+    int a[10][10], s[20][3], r, c, i, j, k = 1;
+    clrscr();
+    printf("Enter rows and cols: ");
+    scanf("%d %d", &r, &c);
+    printf("Enter matrix:\n");
+    for (i = 0; i < r; i++) {
+        for (j = 0; j < c; j++) {
+            scanf("%d", &a[i][j]);
+            if (a[i][j] != 0) {
+                s[k][0] = i;
+                s[k][1] = j;
+                s[k][2] = a[i][j];
+                k++;
+            }
+        }
+    }
+    s[0][0] = r;
+    s[0][1] = c;
+    s[0][2] = k - 1;
+
+    printf("Row Col Val\n");
+    for (i = 0; i < k; i++) {
+        printf("%d   %d   %d\n", s[i][0], s[i][1], s[i][2]);
+    }
+    getch();
+}
+
+
+7. Implement Singly Linked List.
+#include <stdio.h>
+#include <conio.h>
+#include <stdlib.h>
+
+struct node {
+    int data;
+    struct node *next;
+} *head = NULL;
+
+void insert(int val) {
+    struct node *n = (struct node*)malloc(sizeof(struct node));
+    n->data = val;
+    n->next = head;
+    head = n;
+}
+
+void del() {
+    struct node *t;
+    if (head == NULL) return;
+    t = head;
+    head = head->next;
+    free(t);
+}
+
+void display() {
+    struct node *t = head;
+    while (t != NULL) {
+        printf("%d -> ", t->data);
+        t = t->next;
+    }
+    printf("NULL\n");
+}
+
+void main() {
+    clrscr();
+    insert(10);
+    insert(20);
+    insert(30);
+    display();
+    del();
+    display();
+    getch();
+}
+
+
+8. Implement Doubly Linked List.
+#include <stdio.h>
+#include <conio.h>
+#include <stdlib.h>
+
+struct node {
+    int data;
+    struct node *prev, *next;
+} *head = NULL;
+
+void insert(int val) {
+    struct node *n = (struct node*)malloc(sizeof(struct node));
+    n->data = val;
+    n->prev = NULL;
+    n->next = head;
+    if (head != NULL) head->prev = n;
+    head = n;
+}
+
+void del() {
+    struct node *t;
+    if (head == NULL) return;
+    t = head;
+    head = head->next;
+    if (head != NULL) head->prev = NULL;
+    free(t);
+}
+
+void display() {
+    struct node *t = head;
+    while (t != NULL) {
+        printf("%d <-> ", t->data);
+        t = t->next;
+    }
+    printf("NULL\n");
+}
+
+void main() {
+    clrscr();
+    insert(10);
+    insert(20);
+    insert(30);
+    display();
+    del();
+    display();
+    getch();
+}
+
+
+9. Implement Circular Linked List.
+#include <stdio.h>
+#include <conio.h>
+#include <stdlib.h>
+
+struct node {
+    int data;
+    struct node *next;
+} *last = NULL;
+
+void insert(int val) {
+    struct node *n = (struct node*)malloc(sizeof(struct node));
+    n->data = val;
+    if (last == NULL) {
+        last = n;
+        last->next = last;
+    } else {
+        n->next = last->next;
+        last->next = n;
+        last = n;
+    }
+}
+
+void display() {
+    struct node *t;
+    if (last == NULL) return;
+    t = last->next;
+    do {
+        printf("%d -> ", t->data);
+        t = t->next;
+    } while (t != last->next);
+    printf("(head)\n");
+}
+
+void main() {
+    clrscr();
+    insert(10);
+    insert(20);
+    insert(30);
+    display();
+    getch();
+}
+
+
+10. Implement Stack using Arrays.
+#include <stdio.h>
+#include <conio.h>
+
+int stack[50], top = -1;
+
+void push(int val) {
+    stack[++top] = val;
+}
+
+void pop() {
+    if (top >= 0) top--;
+}
+
+void display() {
+    int i;
+    for (i = top; i >= 0; i--) printf("%d ", stack[i]);
+    printf("\n");
+}
+
+void main() {
+    clrscr();
+    push(10);
+    push(20);
+    push(30);
+    display();
+    pop();
+    display();
+    getch();
+}
+
+
+11. Implement Stack using Linked List.
+#include <stdio.h>
+#include <conio.h>
+#include <stdlib.h>
+
+struct node {
+    int data;
+    struct node *next;
+} *top = NULL;
+
+void push(int val) {
+    struct node *n = (struct node*)malloc(sizeof(struct node));
+    n->data = val;
+    n->next = top;
+    top = n;
+}
+
+void pop() {
+    struct node *t;
+    if (top == NULL) return;
+    t = top;
+    top = top->next;
+    free(t);
+}
+
+void display() {
+    struct node *t = top;
+    while (t != NULL) {
+        printf("%d ", t->data);
+        t = t->next;
+    }
+    printf("\n");
+}
+
+void main() {
+    clrscr();
+    push(10);
+    push(20);
+    push(30);
+    display();
+    pop();
+    display();
+    getch();
+}
+
+
+12. Tower of Hanoi using recursion.
+#include <stdio.h>
+#include <conio.h>
+
+void toh(int n, char from, char to, char aux) {
+    if (n == 1) {
+        printf("Move disk 1 from %c to %c\n", from, to);
+        return;
+    }
+    toh(n - 1, from, aux, to);
+    printf("Move disk %d from %c to %c\n", n, from, to);
+    toh(n - 1, aux, to, from);
+}
+
+void main() {
+    int n;
+    clrscr();
+    printf("Enter number of disks: ");
+    scanf("%d", &n);
+    toh(n, 'A', 'C', 'B');
+    getch();
+}
+
+
+13. Implement Queue using Arrays.
+#include <stdio.h>
+#include <conio.h>
+
+int q[50], front = 0, rear = -1;
+
+void enqueue(int val) {
+    q[++rear] = val;
+}
+
+void dequeue() {
+    if (front <= rear) front++;
+}
+
+void display() {
+    int i;
+    for (i = front; i <= rear; i++) printf("%d ", q[i]);
+    printf("\n");
+}
+
+void main() {
+    clrscr();
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
+    display();
+    dequeue();
+    display();
+    getch();
+}
+
+
+14. Implement Circular Queue.
+#include <stdio.h>
+#include <conio.h>
+
+#define SIZE 5
+int cq[SIZE], front = -1, rear = -1;
+
+void enqueue(int val) {
+    if ((rear + 1) % SIZE == front) return;
+    if (front == -1) front = 0;
+    rear = (rear + 1) % SIZE;
+    cq[rear] = val;
+}
+
+void dequeue() {
+    if (front == -1) return;
+    if (front == rear) front = rear = -1;
+    else front = (front + 1) % SIZE;
+}
+
+void display() {
+    int i = front;
+    if (front == -1) return;
+    while (1) {
+        printf("%d ", cq[i]);
+        if (i == rear) break;
+        i = (i + 1) % SIZE;
+    }
+    printf("\n");
+}
+
+void main() {
+    clrscr();
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
+    display();
+    dequeue();
+    enqueue(40);
+    display();
+    getch();
+}
+
+
+15. Implement Priority Queue.
+#include <stdio.h>
+#include <conio.h>
+
+int pq[50], n = 0;
+
+void insert(int val) {
+    int i = n - 1;
+    while (i >= 0 && pq[i] > val) {
+        pq[i + 1] = pq[i];
+        i--;
+    }
+    pq[i + 1] = val;
+    n++;
+}
+
+void del() {
+    if (n > 0) n--;
+}
+
+void display() {
+    int i;
+    for (i = 0; i < n; i++) printf("%d ", pq[i]);
+    printf("\n");
+}
+
+void main() {
+    clrscr();
+    insert(30);
+    insert(10);
+    insert(20);
+    display();
+    del();
+    display();
+    getch();
+}
+
+
+16. Binary Tree Traversals.
+#include <stdio.h>
+#include <conio.h>
+#include <stdlib.h>
+
+struct node {
+    int data;
+    struct node *left, *right;
+};
+
+struct node* create(int val) {
+    struct node *n = (struct node*)malloc(sizeof(struct node));
+    n->data = val;
+    n->left = n->right = NULL;
+    return n;
+}
+
+void inorder(struct node *r) {
+    if (r == NULL) return;
+    inorder(r->left);
+    printf("%d ", r->data);
+    inorder(r->right);
+}
+
+void preorder(struct node *r) {
+    if (r == NULL) return;
+    printf("%d ", r->data);
+    preorder(r->left);
+    preorder(r->right);
+}
+
+void postorder(struct node *r) {
+    if (r == NULL) return;
+    postorder(r->left);
+    postorder(r->right);
+    printf("%d ", r->data);
+}
+
+void main() {
+    struct node *root = create(1);
+    clrscr();
+    root->left = create(2);
+    root->right = create(3);
+    printf("Inorder: "); inorder(root);
+    printf("\nPreorder: "); preorder(root);
+    printf("\nPostorder: "); postorder(root);
+    getch();
+}
+
+
+17. Binary Search Tree Operations.
+#include <stdio.h>
+#include <conio.h>
+#include <stdlib.h>
+
+struct node {
+    int data;
+    struct node *left, *right;
+};
+
+struct node* insert(struct node *r, int val) {
+    if (r == NULL) {
+        r = (struct node*)malloc(sizeof(struct node));
+        r->data = val;
+        r->left = r->right = NULL;
+        return r;
+    }
+    if (val < r->data) r->left = insert(r->left, val);
+    else if (val > r->data) r->right = insert(r->right, val);
+    return r;
+}
+
+void inorder(struct node *r) {
+    if (r == NULL) return;
+    inorder(r->left);
+    printf("%d ", r->data);
+    inorder(r->right);
+}
+
+int search(struct node *r, int key) {
+    if (r == NULL) return 0;
+    if (r->data == key) return 1;
+    if (key < r->data) return search(r->left, key);
+    return search(r->right, key);
+}
+
+void main() {
+    struct node *root = NULL;
+    clrscr();
+    root = insert(root, 40);
+    insert(root, 20);
+    insert(root, 60);
+    insert(root, 10);
+    printf("BST Inorder: ");
+    inorder(root);
+    printf("\nSearch 20: %s\n", search(root, 20) ? "Found" : "Not Found");
+    getch();
+}
+
+
+18. Expression Tree Evaluation.
+#include <stdio.h>
+#include <conio.h>
+#include <stdlib.h>
+
+struct node {
+    char data;
+    struct node *left, *right;
+};
+
+struct node* create(char val) {
+    struct node *n = (struct node*)malloc(sizeof(struct node));
+    n->data = val;
+    n->left = n->right = NULL;
+    return n;
+}
+
+int eval(struct node *r) {
+    int l, rt;
+    if (r->left == NULL && r->right == NULL) return r->data - '0';
+    l = eval(r->left);
+    rt = eval(r->right);
+    if (r->data == '+') return l + rt;
+    if (r->data == '-') return l - rt;
+    if (r->data == '*') return l * rt;
+    return l / rt;
+}
+
+void main() {
+    struct node *root = create('+');
+    clrscr();
+    root->left = create('5');
+    root->right = create('*');
+    root->right->left = create('2');
+    root->right->right = create('3');
+    printf("Result: %d\n", eval(root));
+    getch();
+}
+
+
+19. AVL Tree Rotations.
+#include <stdio.h>
+#include <conio.h>
+#include <stdlib.h>
+
+struct node {
+    int key, height;
+    struct node *left, *right;
+};
+
+int max(int a, int b) { return (a > b) ? a : b; }
+int height(struct node *n) { return (n == NULL) ? 0 : n->height; }
+
+struct node* newNode(int key) {
+    struct node* n = (struct node*)malloc(sizeof(struct node));
+    n->key = key;
+    n->left = n->right = NULL;
+    n->height = 1;
+    return n;
+}
+
+struct node* rightRotate(struct node *y) {
+    struct node *x = y->left;
+    struct node *T2 = x->right;
+    x->right = y;
+    y->left = T2;
+    y->height = max(height(y->left), height(y->right)) + 1;
+    x->height = max(height(x->left), height(x->right)) + 1;
+    return x;
+}
+
+struct node* leftRotate(struct node *x) {
+    struct node *y = x->right;
+    struct node *T2 = y->left;
+    y->left = x;
+    x->right = T2;
+    x->height = max(height(x->left), height(x->right)) + 1;
+    y->height = max(height(y->left), height(y->right)) + 1;
+    return y;
+}
+
+struct node* insert(struct node* n, int key) {
+    int bal;
+    if (n == NULL) return newNode(key);
+    if (key < n->key) n->left = insert(n->left, key);
+    else if (key > n->key) n->right = insert(n->right, key);
+    else return n;
+
+    n->height = 1 + max(height(n->left), height(n->right));
+    bal = height(n->left) - height(n->right);
+
+    if (bal > 1 && key < n->left->key) return rightRotate(n);
+    if (bal < -1 && key > n->right->key) return leftRotate(n);
+    if (bal > 1 && key > n->left->key) {
+        n->left = leftRotate(n->left);
+        return rightRotate(n);
+    }
+    if (bal < -1 && key < n->right->key) {
+        n->right = rightRotate(n->right);
+        return leftRotate(n);
+    }
+    return n;
+}
+
+void preorder(struct node *r) {
+    if (r != NULL) {
+        printf("%d ", r->key);
+        preorder(r->left);
+        preorder(r->right);
+    }
+}
+
+void main() {
+    struct node *root = NULL;
+    clrscr();
+    root = insert(root, 10);
+    root = insert(root, 20);
+    root = insert(root, 30);
+    printf("AVL Preorder: ");
+    preorder(root);
+    getch();
+}
+
+
+20. B-Tree Insertion and Search.
+#include <stdio.h>
+#include <conio.h>
+#include <stdlib.h>
+
+struct BTreeNode {
+    int keys[3];
+    struct BTreeNode *C[4];
+    int n, leaf;
+};
+
+struct BTreeNode* createNode(int leaf) {
+    struct BTreeNode *node = (struct BTreeNode*)malloc(sizeof(struct BTreeNode));
+    node->leaf = leaf;
+    node->n = 0;
+    return node;
+}
+
+void splitChild(struct BTreeNode *x, int i, struct BTreeNode *y) {
+    struct BTreeNode *z = createNode(y->leaf);
+    int j;
+    z->n = 1;
+    z->keys[0] = y->keys[2];
+    if (!y->leaf) {
+        z->C[0] = y->C[2];
+        z->C[1] = y->C[3];
+    }
+    y->n = 1;
+    for (j = x->n; j >= i + 1; j--) x->C[j + 1] = x->C[j];
+    x->C[i + 1] = z;
+    for (j = x->n - 1; j >= i; j--) x->keys[j + 1] = x->keys[j];
+    x->keys[i] = y->keys[1];
+    x->n = x->n + 1;
+}
+
+void insertNonFull(struct BTreeNode *x, int k) {
+    int i = x->n - 1;
+    if (x->leaf) {
+        while (i >= 0 && x->keys[i] > k) {
+            x->keys[i + 1] = x->keys[i];
+            i--;
+        }
+        x->keys[i + 1] = k;
+        x->n = x->n + 1;
+    } else {
+        while (i >= 0 && x->keys[i] > k) i--;
+        if (x->C[i + 1]->n == 3) {
+            splitChild(x, i + 1, x->C[i + 1]);
+            if (x->keys[i + 1] < k) i++;
+        }
+        insertNonFull(x->C[i + 1], k);
+    }
+}
+
+struct BTreeNode* insert(struct BTreeNode *root, int k) {
+    struct BTreeNode *s;
+    int i;
+    if (root == NULL) {
+        root = createNode(1);
+        root->keys[0] = k;
+        root->n = 1;
+        return root;
+    }
+    if (root->n == 3) {
+        s = createNode(0);
+        s->C[0] = root;
+        splitChild(s, 0, root);
+        i = 0;
+        if (s->keys[0] < k) i++;
+        insertNonFull(s->C[i], k);
+        return s;
+    }
+    insertNonFull(root, k);
+    return root;
+}
+
+int search(struct BTreeNode *x, int k) {
+    int i = 0;
+    if (x == NULL) return 0;
+    while (i < x->n && k > x->keys[i]) i++;
+    if (i < x->n && x->keys[i] == k) return 1;
+    if (x->leaf) return 0;
+    return search(x->C[i], k);
+}
+
+void main() {
+    struct BTreeNode *root = NULL;
+    clrscr();
+    root = insert(root, 10);
+    root = insert(root, 20);
+    root = insert(root, 5);
+    root = insert(root, 6);
+    printf("Search 6: %s\n", search(root, 6) ? "Found" : "Not Found");
+    printf("Search 15: %s\n", search(root, 15) ? "Found" : "Not Found");
+    getch();
+}
+
+
+21. Graph using Adjacency Matrix.
+#include <stdio.h>
+#include <conio.h>
+
+void main() {
+    int adj[10][10], v, e, i, j, src, dest;
+    clrscr();
+    printf("Enter vertices and edges: ");
+    scanf("%d %d", &v, &e);
+    for (i = 0; i < v; i++)
+        for (j = 0; j < v; j++) adj[i][j] = 0;
+
+    printf("Enter edges (src dest):\n");
+    for (i = 0; i < e; i++) {
+        scanf("%d %d", &src, &dest);
+        adj[src][dest] = 1;
+        adj[dest][src] = 1;
+    }
+
+    printf("Adjacency Matrix:\n");
+    for (i = 0; i < v; i++) {
+        for (j = 0; j < v; j++) printf("%d ", adj[i][j]);
+        printf("\n");
+    }
+    getch();
+}
+
+
+22. Breadth First Search (BFS).
+#include <stdio.h>
+#include <conio.h>
+
+int adj[10][10], visited[10], q[10], front = 0, rear = -1, n;
+
+void bfs(int start) {
+    int i, curr;
+    visited[start] = 1;
+    q[++rear] = start;
+    while (front <= rear) {
+        curr = q[front++];
+        printf("%d ", curr);
+        for (i = 0; i < n; i++) {
+            if (adj[curr][i] == 1 && !visited[i]) {
+                visited[i] = 1;
+                q[++rear] = i;
+            }
+        }
+    }
+}
+
+void main() {
+    int i, j, start;
+    clrscr();
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+    printf("Enter adjacency matrix:\n");
+    for (i = 0; i < n; i++) {
+        visited[i] = 0;
+        for (j = 0; j < n; j++) scanf("%d", &adj[i][j]);
+    }
+    printf("Enter start vertex: ");
+    scanf("%d", &start);
+    printf("BFS: ");
+    bfs(start);
+    getch();
+}
+
+
+23. Depth First Search (DFS).
+#include <stdio.h>
+#include <conio.h>
+
+int adj[10][10], visited[10], n;
+
+void dfs(int v) {
+    int i;
+    visited[v] = 1;
+    printf("%d ", v);
+    for (i = 0; i < n; i++) {
+        if (adj[v][i] == 1 && !visited[i]) {
+            dfs(i);
+        }
+    }
+}
+
+void main() {
+    int i, j, start;
+    clrscr();
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+    printf("Enter adjacency matrix:\n");
+    for (i = 0; i < n; i++) {
+        visited[i] = 0;
+        for (j = 0; j < n; j++) scanf("%d", &adj[i][j]);
+    }
+    printf("Enter start vertex: ");
+    scanf("%d", &start);
+    printf("DFS: ");
+    dfs(start);
+    getch();
+}
+
+
+24. Prim's Minimum Spanning Tree.
+#include <stdio.h>
+#include <conio.h>
+
+void main() {
+    int cost[10][10], visited[10] = {0}, n, i, j, ne = 1, min, a, b, mincost = 0;
+    clrscr();
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+    printf("Enter cost matrix (999 for no edge):\n");
+    for (i = 0; i < n; i++)
+        for (j = 0; j < n; j++) scanf("%d", &cost[i][j]);
+
+    visited[0] = 1;
+    while (ne < n) {
+        min = 999;
+        for (i = 0; i < n; i++) {
+            for (j = 0; j < n; j++) {
+                if (cost[i][j] < min && visited[i] && !visited[j]) {
+                    min = cost[i][j];
+                    a = i;
+                    b = j;
+                }
+            }
+        }
+        printf("Edge %d->%d cost:%d\n", a, b, min);
+        mincost += min;
+        visited[b] = 1;
+        ne++;
+    }
+    printf("Minimum cost = %d\n", mincost);
+    getch();
+}
+
+
+25. Kruskal's Minimum Spanning Tree.
+#include <stdio.h>
+#include <conio.h>
+
+int parent[10];
+
+int find(int i) {
+    while (parent[i]) i = parent[i];
+    return i;
+}
+
+int uni(int i, int j) {
+    if (i != j) {
+        parent[j] = i;
+        return 1;
+    }
+    return 0;
+}
+
+void main() {
+    int cost[10][10], n, i, j, ne = 1, min, a, b, u, v, mincost = 0;
+    clrscr();
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+    printf("Enter cost matrix (999 for no edge):\n");
+    for (i = 1; i <= n; i++)
+        for (j = 1; j <= n; j++) scanf("%d", &cost[i][j]);
+
+    while (ne < n) {
+        min = 999;
+        for (i = 1; i <= n; i++) {
+            for (j = 1; j <= n; j++) {
+                if (cost[i][j] < min) {
+                    min = cost[i][j];
+                    a = u = i;
+                    b = v = j;
+                }
+            }
+        }
+        u = find(u);
+        v = find(v);
+        if (uni(u, v)) {
+            printf("Edge %d->%d cost:%d\n", a, b, min);
+            mincost += min;
+            ne++;
+        }
+        cost[a][b] = cost[b][a] = 999;
+    }
+    printf("Minimum cost = %d\n", mincost);
+    getch();
+}
+
+
+26. Dijkstra's Shortest Path Algorithm.
+#include <stdio.h>
+#include <conio.h>
+
+void main() {
+    int cost[10][10], dist[10], visited[10], n, i, j, count, min, next, start;
+    clrscr();
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+    printf("Enter cost matrix (999 for no edge):\n");
+    for (i = 0; i < n; i++)
+        for (j = 0; j < n; j++) scanf("%d", &cost[i][j]);
+
+    printf("Enter start vertex: ");
+    scanf("%d", &start);
+
+    for (i = 0; i < n; i++) {
+        dist[i] = cost[start][i];
+        visited[i] = 0;
+    }
+    dist[start] = 0;
+    visited[start] = 1;
+    count = 1;
+
+    while (count < n - 1) {
+        min = 999;
+        for (i = 0; i < n; i++) {
+            if (dist[i] < min && !visited[i]) {
+                min = dist[i];
+                next = i;
+            }
+        }
+        visited[next] = 1;
+        for (i = 0; i < n; i++) {
+            if (!visited[i] && min + cost[next][i] < dist[i]) {
+                dist[i] = min + cost[next][i];
+            }
+        }
+        count++;
+    }
+
+    for (i = 0; i < n; i++) {
+        printf("Distance to %d = %d\n", i, dist[i]);
+    }
+    getch();
+}
+
+
+27. Linear and Binary Search Comparison.
+#include <stdio.h>
+#include <conio.h>
+
+void main() {
+    int a[50], n, i, key, low, high, mid, lcomp = 0, bcomp = 0;
+    clrscr();
+    printf("Enter size: ");
+    scanf("%d", &n);
+    printf("Enter sorted elements: ");
+    for (i = 0; i < n; i++) scanf("%d", &a[i]);
+
+    printf("Enter key to search: ");
+    scanf("%d", &key);
+
+    for (i = 0; i < n; i++) {
+        lcomp++;
+        if (a[i] == key) break;
+    }
+
+    low = 0;
+    high = n - 1;
+    while (low <= high) {
+        bcomp++;
+        mid = (low + high) / 2;
+        if (a[mid] == key) break;
+        else if (a[mid] < key) low = mid + 1;
+        else high = mid - 1;
+    }
+
+    printf("Linear Search comparisons: %d\n", lcomp);
+    printf("Binary Search comparisons: %d\n", bcomp);
+    getch();
+}
+
+
+28. Quick Sort and Merge Sort.
+#include <stdio.h>
+#include <conio.h>
+
+void quicksort(int a[], int low, int high) {
+    int i = low, j = high, pivot = a[low], temp;
+    if (low < high) {
+        while (i < j) {
+            while (a[i] <= pivot && i < high) i++;
+            while (a[j] > pivot) j--;
+            if (i < j) {
+                temp = a[i]; a[i] = a[j]; a[j] = temp;
+            }
+        }
+        temp = a[low]; a[low] = a[j]; a[j] = temp;
+        quicksort(a, low, j - 1);
+        quicksort(a, j + 1, high);
+    }
+}
+
+void merge(int a[], int l, int m, int r) {
+    int i = l, j = m + 1, k = 0, temp[50];
+    while (i <= m && j <= r) {
+        if (a[i] < a[j]) temp[k++] = a[i++];
+        else temp[k++] = a[j++];
+    }
+    while (i <= m) temp[k++] = a[i++];
+    while (j <= r) temp[k++] = a[j++];
+    for (i = l, k = 0; i <= r; i++, k++) a[i] = temp[k];
+}
+
+void mergesort(int a[], int l, int r) {
+    int m;
+    if (l < r) {
+        m = (l + r) / 2;
+        mergesort(a, l, m);
+        mergesort(a, m + 1, r);
+        merge(a, l, m, r);
+    }
+}
+
+void main() {
+    int a[50], b[50], n, i;
+    clrscr();
+    printf("Enter size: ");
+    scanf("%d", &n);
+    printf("Enter elements: ");
+    for (i = 0; i < n; i++) {
+        scanf("%d", &a[i]);
+        b[i] = a[i];
+    }
+    quicksort(a, 0, n - 1);
+    mergesort(b, 0, n - 1);
+    printf("Quick Sort: ");
+    for (i = 0; i < n; i++) printf("%d ", a[i]);
+    printf("\nMerge Sort: ");
+    for (i = 0; i < n; i++) printf("%d ", b[i]);
+    getch();
+}
+
+
+29. Heap Sort Implementation.
+#include <stdio.h>
+#include <conio.h>
+
+void heapify(int a[], int n, int i) {
+    int largest = i, l = 2 * i + 1, r = 2 * i + 2, temp;
+    if (l < n && a[l] > a[largest]) largest = l;
+    if (r < n && a[r] > a[largest]) largest = r;
+    if (largest != i) {
+        temp = a[i]; a[i] = a[largest]; a[largest] = temp;
+        heapify(a, n, largest);
+    }
+}
+
+void main() {
+    int a[50], n, i, temp;
+    clrscr();
+    printf("Enter size: ");
+    scanf("%d", &n);
+    printf("Enter elements: ");
+    for (i = 0; i < n; i++) scanf("%d", &a[i]);
+
+    for (i = n / 2 - 1; i >= 0; i--) heapify(a, n, i);
+    for (i = n - 1; i > 0; i--) {
+        temp = a[0]; a[0] = a[i]; a[i] = temp;
+        heapify(a, i, 0);
+    }
+
+    printf("Sorted array: ");
+    for (i = 0; i < n; i++) printf("%d ", a[i]);
+    getch();
+}
