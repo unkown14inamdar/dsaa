@@ -1,4 +1,4 @@
-1. Implement factorial using recursion.
+/* 1. Implement factorial using recursion. */
 #include <stdio.h>
 #include <conio.h>
 
@@ -19,7 +19,7 @@ void main() {
 }
 
 
-2. Generate Fibonacci series.
+/* 2. Generate Fibonacci series. */
 #include <stdio.h>
 #include <conio.h>
 
@@ -38,7 +38,7 @@ void main() {
 }
 
 
-3. Implement Euclid's GCD Algorithm.
+/* 3. Implement Euclid's GCD Algorithm. */
 #include <stdio.h>
 #include <conio.h>
 
@@ -59,7 +59,7 @@ void main() {
 }
 
 
-4. Perform insertion, deletion and searching in arrays.
+/* 4. Perform insertion, deletion and searching in arrays. */
 #include <stdio.h>
 #include <conio.h>
 
@@ -102,54 +102,66 @@ void main() {
 }
 
 
-5. Matrix addition, multiplication and transpose.
+/* 5. Matrix addition, multiplication and transpose. */
 #include <stdio.h>
 #include <conio.h>
 
 void main() {
-    int a[10][10], b[10][10], c[10][10], r, col, i, j, k;
+    int a[10][10], b[10][10], c[10][10];
+    int r1, c1, r2, c2, i, j, k;
     clrscr();
-    printf("Enter rows and cols: ");
-    scanf("%d %d", &r, &col);
+    printf("Enter rows and cols of Matrix A: ");
+    scanf("%d %d", &r1, &c1);
+    printf("Enter rows and cols of Matrix B: ");
+    scanf("%d %d", &r2, &c2);
+
     printf("Enter Matrix A:\n");
-    for (i = 0; i < r; i++)
-        for (j = 0; j < col; j++) scanf("%d", &a[i][j]);
+    for (i = 0; i < r1; i++)
+        for (j = 0; j < c1; j++) scanf("%d", &a[i][j]);
 
     printf("Enter Matrix B:\n");
-    for (i = 0; i < r; i++)
-        for (j = 0; j < col; j++) scanf("%d", &b[i][j]);
+    for (i = 0; i < r2; i++)
+        for (j = 0; j < c2; j++) scanf("%d", &b[i][j]);
 
-    printf("Addition:\n");
-    for (i = 0; i < r; i++) {
-        for (j = 0; j < col; j++) printf("%d ", a[i][j] + b[i][j]);
-        printf("\n");
+    if (r1 == r2 && c1 == c2) {
+        printf("Addition:\n");
+        for (i = 0; i < r1; i++) {
+            for (j = 0; j < c1; j++) printf("%d ", a[i][j] + b[i][j]);
+            printf("\n");
+        }
+    } else {
+        printf("Addition not possible\n");
     }
 
-    printf("Multiplication:\n");
-    for (i = 0; i < r; i++) {
-        for (j = 0; j < col; j++) {
-            c[i][j] = 0;
-            for (k = 0; k < col; k++) c[i][j] += a[i][k] * b[k][j];
-            printf("%d ", c[i][j]);
+    if (c1 == r2) {
+        printf("Multiplication:\n");
+        for (i = 0; i < r1; i++) {
+            for (j = 0; j < c2; j++) {
+                c[i][j] = 0;
+                for (k = 0; k < c1; k++) c[i][j] += a[i][k] * b[k][j];
+                printf("%d ", c[i][j]);
+            }
+            printf("\n");
         }
-        printf("\n");
+    } else {
+        printf("Multiplication not possible\n");
     }
 
     printf("Transpose of A:\n");
-    for (i = 0; i < col; i++) {
-        for (j = 0; j < r; j++) printf("%d ", a[j][i]);
+    for (i = 0; i < c1; i++) {
+        for (j = 0; j < r1; j++) printf("%d ", a[j][i]);
         printf("\n");
     }
     getch();
 }
 
 
-6. Implement Sparse Matrix.
+/* 6. Implement Sparse Matrix. */
 #include <stdio.h>
 #include <conio.h>
 
 void main() {
-    int a[10][10], s[20][3], r, c, i, j, k = 1;
+    int a[10][10], s[50][3], r, c, i, j, k = 1;
     clrscr();
     printf("Enter rows and cols: ");
     scanf("%d %d", &r, &c);
@@ -177,7 +189,7 @@ void main() {
 }
 
 
-7. Implement Singly Linked List.
+/* 7. Implement Singly Linked List. */
 #include <stdio.h>
 #include <conio.h>
 #include <stdlib.h>
@@ -223,7 +235,7 @@ void main() {
 }
 
 
-8. Implement Doubly Linked List.
+/* 8. Implement Doubly Linked List. */
 #include <stdio.h>
 #include <conio.h>
 #include <stdlib.h>
@@ -272,7 +284,7 @@ void main() {
 }
 
 
-9. Implement Circular Linked List.
+/* 9. Implement Circular Linked List. */
 #include <stdio.h>
 #include <conio.h>
 #include <stdlib.h>
@@ -316,18 +328,26 @@ void main() {
 }
 
 
-10. Implement Stack using Arrays.
+/* 10. Implement Stack using Arrays. */
 #include <stdio.h>
 #include <conio.h>
 
 int stack[50], top = -1;
 
 void push(int val) {
+    if (top == 49) {
+        printf("Stack Overflow\n");
+        return;
+    }
     stack[++top] = val;
 }
 
 void pop() {
-    if (top >= 0) top--;
+    if (top == -1) {
+        printf("Stack Underflow\n");
+        return;
+    }
+    top--;
 }
 
 void display() {
@@ -348,7 +368,7 @@ void main() {
 }
 
 
-11. Implement Stack using Linked List.
+/* 11. Implement Stack using Linked List. */
 #include <stdio.h>
 #include <conio.h>
 #include <stdlib.h>
@@ -394,7 +414,7 @@ void main() {
 }
 
 
-12. Tower of Hanoi using recursion.
+/* 12. Tower of Hanoi using recursion. */
 #include <stdio.h>
 #include <conio.h>
 
@@ -418,18 +438,26 @@ void main() {
 }
 
 
-13. Implement Queue using Arrays.
+/* 13. Implement Queue using Arrays. */
 #include <stdio.h>
 #include <conio.h>
 
 int q[50], front = 0, rear = -1;
 
 void enqueue(int val) {
+    if (rear == 49) {
+        printf("Queue Overflow\n");
+        return;
+    }
     q[++rear] = val;
 }
 
 void dequeue() {
-    if (front <= rear) front++;
+    if (front > rear) {
+        printf("Queue Underflow\n");
+        return;
+    }
+    front++;
 }
 
 void display() {
@@ -450,7 +478,7 @@ void main() {
 }
 
 
-14. Implement Circular Queue.
+/* 14. Implement Circular Queue. */
 #include <stdio.h>
 #include <conio.h>
 
@@ -458,14 +486,20 @@ void main() {
 int cq[SIZE], front = -1, rear = -1;
 
 void enqueue(int val) {
-    if ((rear + 1) % SIZE == front) return;
+    if ((rear + 1) % SIZE == front) {
+        printf("Queue Overflow\n");
+        return;
+    }
     if (front == -1) front = 0;
     rear = (rear + 1) % SIZE;
     cq[rear] = val;
 }
 
 void dequeue() {
-    if (front == -1) return;
+    if (front == -1) {
+        printf("Queue Underflow\n");
+        return;
+    }
     if (front == rear) front = rear = -1;
     else front = (front + 1) % SIZE;
 }
@@ -494,7 +528,7 @@ void main() {
 }
 
 
-15. Implement Priority Queue.
+/* 15. Implement Priority Queue. */
 #include <stdio.h>
 #include <conio.h>
 
@@ -532,7 +566,7 @@ void main() {
 }
 
 
-16. Binary Tree Traversals.
+/* 16. Binary Tree Traversals. */
 #include <stdio.h>
 #include <conio.h>
 #include <stdlib.h>
@@ -582,7 +616,7 @@ void main() {
 }
 
 
-17. Binary Search Tree Operations.
+/* 17. Binary Search Tree Operations. */
 #include <stdio.h>
 #include <conio.h>
 #include <stdlib.h>
@@ -632,7 +666,7 @@ void main() {
 }
 
 
-18. Expression Tree Evaluation.
+/* 18. Expression Tree Evaluation. */
 #include <stdio.h>
 #include <conio.h>
 #include <stdlib.h>
@@ -672,7 +706,7 @@ void main() {
 }
 
 
-19. AVL Tree Rotations.
+/* 19. AVL Tree Rotations. */
 #include <stdio.h>
 #include <conio.h>
 #include <stdlib.h>
@@ -756,7 +790,7 @@ void main() {
 }
 
 
-20. B-Tree Insertion and Search.
+/* 20. B-Tree Insertion and Search. */
 #include <stdio.h>
 #include <conio.h>
 #include <stdlib.h>
@@ -854,7 +888,7 @@ void main() {
 }
 
 
-21. Graph using Adjacency Matrix.
+/* 21. Graph using Adjacency Matrix. */
 #include <stdio.h>
 #include <conio.h>
 
@@ -882,7 +916,7 @@ void main() {
 }
 
 
-22. Breadth First Search (BFS).
+/* 22. Breadth First Search (BFS). */
 #include <stdio.h>
 #include <conio.h>
 
@@ -922,7 +956,7 @@ void main() {
 }
 
 
-23. Depth First Search (DFS).
+/* 23. Depth First Search (DFS). */
 #include <stdio.h>
 #include <conio.h>
 
@@ -957,7 +991,7 @@ void main() {
 }
 
 
-24. Prim's Minimum Spanning Tree.
+/* 24. Prim's Minimum Spanning Tree. */
 #include <stdio.h>
 #include <conio.h>
 
@@ -992,11 +1026,11 @@ void main() {
 }
 
 
-25. Kruskal's Minimum Spanning Tree.
+/* 25. Kruskal's Minimum Spanning Tree. */
 #include <stdio.h>
 #include <conio.h>
 
-int parent[10];
+int parent[15];
 
 int find(int i) {
     while (parent[i]) i = parent[i];
@@ -1012,7 +1046,7 @@ int uni(int i, int j) {
 }
 
 void main() {
-    int cost[10][10], n, i, j, ne = 1, min, a, b, u, v, mincost = 0;
+    int cost[15][15], n, i, j, ne = 1, min, a, b, u, v, mincost = 0;
     clrscr();
     printf("Enter number of vertices: ");
     scanf("%d", &n);
@@ -1045,7 +1079,7 @@ void main() {
 }
 
 
-26. Dijkstra's Shortest Path Algorithm.
+/* 26. Dijkstra's Shortest Path Algorithm. */
 #include <stdio.h>
 #include <conio.h>
 
@@ -1071,12 +1105,14 @@ void main() {
 
     while (count < n - 1) {
         min = 999;
+        next = -1;
         for (i = 0; i < n; i++) {
             if (dist[i] < min && !visited[i]) {
                 min = dist[i];
                 next = i;
             }
         }
+        if (next == -1) break;
         visited[next] = 1;
         for (i = 0; i < n; i++) {
             if (!visited[i] && min + cost[next][i] < dist[i]) {
@@ -1093,7 +1129,7 @@ void main() {
 }
 
 
-27. Linear and Binary Search Comparison.
+/* 27. Linear and Binary Search Comparison. */
 #include <stdio.h>
 #include <conio.h>
 
@@ -1129,7 +1165,7 @@ void main() {
 }
 
 
-28. Quick Sort and Merge Sort.
+/* 28. Quick Sort and Merge Sort. */
 #include <stdio.h>
 #include <conio.h>
 
@@ -1190,7 +1226,7 @@ void main() {
 }
 
 
-29. Heap Sort Implementation.
+/* 29. Heap Sort Implementation. */
 #include <stdio.h>
 #include <conio.h>
 
